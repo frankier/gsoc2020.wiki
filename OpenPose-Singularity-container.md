@@ -1,0 +1,41 @@
+# OpenPose Singularity container
+
+Before anything else, we need a working Singularity container.
+
+[Peter Uhrig has documented his progress towards a container containing NVCaffe_GPU, Caffe_GPU and Caffe_CPU](http://peter-uhrig.de/openpose-with-nvcaffe-in-a-singularity-container-with-support-for-multiple-architectures/). This seemed like a good starting point to base my work on and so the starting 
+
+First I changed the base image to use a newer version (according to the release notes -- the final) based on Python 3 which I will be using later.
+
+    From: nvcr.io/nvidia/caffe:20.03-py3
+
+The rest of this post doesn't necessarily address problems in the order that they were encountered but is ordered in descending order of importance, with some unordered notes at the end.
+
+## Building against CUDA toolkit inside Singularity definition file
+
+The biggest problem to address is the dependency of the build on CUDA from the host system. First thing to understand is what's the relationship between the Nvidia drivers and CUDA toolkit and Docker (reminder: we're working from a Docker base image) and Singularity. There's some good background info in these articles:
+
+* https://medium.com/@lpryszcz/containers-with-cuda-support-5467f393649f
+* http://gpucomputing.shef.ac.uk/education/creating_gpu_singularity/ (this describes how to do something like `--nv` before `--nv` existed)
+
+To summarise: in Docker (with nvidia-docker), CUDA-toolkit is installed inside your container, but the host GPU-drivers are used -- whereas in Singularity (with the `--nv` flag) uses both the host CUDA-toolkit. Usually the Docker way produces is largely compatible with singularity since the container's CUDA-toolkit gets overridden by `--nv`.
+
+So where exactly does the OpenPose build fail? Let's take a look at the relevant part of the output:
+
+```
+[ 86%] Linking CXX executable 17_synchronous_custom_output.bin`
+`/usr/bin/ld: warning: libnvidia-ml.so.1, needed by /usr/local/lib/libcaffe-nv.so, not found (try using -rpath or -rpath-link)`
+`/usr/local/lib/libcaffe-nv.so: undefined reference to `nvmlDeviceSetCpuAffinity'`
+`/usr/local/lib/libcaffe-nv.so: undefined reference to `nvmlInit_v2'`
+`/usr/local/lib/libcaffe-nv.so: undefined reference to `nvmlDeviceGetHandleByPciBusId_v2'`
+`/usr/local/lib/libcaffe-nv.so: undefined reference to `nvmlShutdown'
+```
+
+`libnvidia-ml.so` is part of the NVIDIA Management Library (NVML) which is part of the Nvidia driver. My understanding is the problem is that symbols from the Nvidia driver aren't available at Singularity build time. There is no `--nv` flag for building a Singularity container, and . However, we don't need them at compile time anyway, as long as they get picked up a run time, so we just need to silence the linker. [This issue comment summarises the main options](https://github.com/NVIDIA/nvidia-docker/issues/775#issuecomment-400178344). In 1) we link just run `-lcuda` to link against against CUDA, which presumably includes stub definitions for symbols from the Nvidia driver, but this might also link with extra stuff we don't need. In 2) we silence the linker and just say all missing symbols are okay, which seems fine, but not quite as good as 3) where we give the linker access to stub .so files with just the symbols from the missing Nvidia driver (the r in rlink means relative, which should avoid us ending up with absolute paths to the stubs in our executable --- good since we want the symbols from the actual driver at runtime).
+
+So the final magic words to add to all cmake command lines compiling GPU versions of OpenPose is:
+
+    -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link=/usr/local/cuda/lib64/stubs"
+
+It's worth pausing for a moment to consider why this problem isn't more frequent for Singularity users in particular. After all, presumably more than a few are trying to make use of CUDA in their research. I propose that it is because of a mix of two factors:
+* Frequently most actual build steps are performed in a base Docker image which can be created by someone else either without host drivers by using the stubs outlined here method OR by using host machine's drivers through nvidia-docker (roughly equivalent to `--nv` at build time).
+* Or else people might build e.g. a Python extension as part of their Singularity container set up, but in this case the problem won't occur! The linker only complains about missing symbols when executables are made, not when `.so` files, such as Python extensions are built. From [the `ld` man page](https://linux.die.net/man/1/ld): "The default behaviour is to report errors for any undefined symbols referenced in shared libraries if the linker is being used to create an executable, but to allow them if the linker is being used to create a shared library."
