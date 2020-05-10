@@ -36,9 +36,17 @@ So the final magic words to add to all cmake command lines compiling GPU version
 
     -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath-link=/usr/local/cuda/lib64/stubs"
 
+But this isn't quite enough. That directory only contains unversioned .so files, but NvCaffe has been linked against a versioned one (I would guess that this is because it's probably been compiled using actual driver rather than stubs). We can just make a symbolic link:
+
+    ln -s /usr/local/cuda/lib64/stubs/libnvidia-ml.so /usr/local/cuda/lib64/stubs/libnvidia-ml.so.1
+
 It's worth pausing for a moment to consider why this problem isn't more frequent for Singularity users in particular. After all, presumably more than a few are trying to make use of CUDA in their research. I propose that it is because of a mix of two factors:
 * Frequently most actual build steps are performed in a base Docker image which can be created by someone else either without host drivers by using the stubs outlined here method OR by using host machine's drivers through nvidia-docker (roughly equivalent to `--nv` at build time).
 * Or else people might build e.g. a Python extension as part of their Singularity container set up, but in this case the problem won't occur! The linker only complains about missing symbols when executables are made, not when `.so` files, such as Python extensions are built. From [the `ld` man page](https://linux.die.net/man/1/ld): "The default behaviour is to report errors for any undefined symbols referenced in shared libraries if the linker is being used to create an executable, but to allow them if the linker is being used to create a shared library."
+
+## Changes in OpenPose flag behaviour
+
+There have been some changes in the flags OpenPose needs. [See this issue/comment](https://github.com/CMU-Perceptual-Computing-Lab/openpose/issues/1575#issuecomment-626302807).
 
 ***
 
