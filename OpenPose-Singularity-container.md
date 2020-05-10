@@ -90,3 +90,6 @@ export PYTHONPATH=:/usr/local/python
 export NCCL_P2P_LEVEL=PHB
 export NVIDIA_BUILD_ID=11026381
 ```
+
+OpenCV version in container:
+`cat /usr/include/opencv2/core/version.hpp`
