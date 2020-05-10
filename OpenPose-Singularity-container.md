@@ -39,3 +39,46 @@ So the final magic words to add to all cmake command lines compiling GPU version
 It's worth pausing for a moment to consider why this problem isn't more frequent for Singularity users in particular. After all, presumably more than a few are trying to make use of CUDA in their research. I propose that it is because of a mix of two factors:
 * Frequently most actual build steps are performed in a base Docker image which can be created by someone else either without host drivers by using the stubs outlined here method OR by using host machine's drivers through nvidia-docker (roughly equivalent to `--nv` at build time).
 * Or else people might build e.g. a Python extension as part of their Singularity container set up, but in this case the problem won't occur! The linker only complains about missing symbols when executables are made, not when `.so` files, such as Python extensions are built. From [the `ld` man page](https://linux.die.net/man/1/ld): "The default behaviour is to report errors for any undefined symbols referenced in shared libraries if the linker is being used to create an executable, but to allow them if the linker is being used to create a shared library."
+
+***
+
+***
+
+### Unordered notes
+
+Container environment
+
+```
+$ docker inspect -f \
+   '{{range $index, $value := .Config.Env}}export {{$value}}{{println}}{{end}}' nvcr.io/nvidia/caffe:20.03-py3
+
+
+export PATH=/usr/local/mpi/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export CUDA_VERSION=10.2.89
+export CUDA_DRIVER_VERSION=440.33.01
+export CUDA_CACHE_DISABLE=1
+export _CUDA_COMPAT_PATH=/usr/local/cuda/compat
+export ENV=/etc/shinit_v2
+export BASH_ENV=/etc/bash.bashrc
+export NVIDIA_REQUIRE_CUDA=cuda>=9.0
+export NCCL_VERSION=2.5.6
+export CUBLAS_VERSION=10.2.2.89
+export CUDNN_VERSION=7.6.5.32
+export TRT_VERSION=7.0.0.11
+export NSIGHT_SYSTEMS_VERSION=2020.1.1
+export NSIGHT_COMPUTE_VERSION=2019.5.0.14
+export DALI_VERSION=0.18.0
+export DALI_BUILD=1062351
+export LD_LIBRARY_PATH=/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
+export NVIDIA_VISIBLE_DEVICES=all
+export NVIDIA_DRIVER_CAPABILITIES=compute,utility,video
+export MOFED_VERSION=4.6-1.0.1
+export OPENMPI_VERSION=3.1.4
+export OMPI_MCA_btl_vader_single_copy_mechanism=none
+export LIBRARY_PATH=/usr/local/cuda/lib64/stubs:
+export CAFFE_VERSION=0.17.3
+export NVIDIA_CAFFE_VERSION=20.03
+export PYTHONPATH=:/usr/local/python
+export NCCL_P2P_LEVEL=PHB
+export NVIDIA_BUILD_ID=11026381
+```
