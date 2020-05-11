@@ -61,7 +61,33 @@ For CMake, we can get the newer version needed by OpenPose by [adding an extra a
 
 ## Fixing errors in included version of Caffe
 
-There is an error in the build of Caffe, resulting from a warning. One way is to patch this version of Caffe, however the underlying reason is Werror. As explained in [this article](https://embeddedartistry.com/blog/2017/05/22/werror-is-not-your-friend/), normally C/C++ compilers maintain a reasonable level of backwards compatibility, but new version can easily introduce new warnings, so Werror should only ever be used in development so as to avoid introducing a dependency on a particular compiler version. The ideal solution therefore is to turn off Werror, so that we have a better chance of building with future compiler versions if need be. This is done by patching the CMakeLists.txt file to pass different options when building Caffe: `-DCMAKE_CXX_FLAGS="-Wno-error"`.
+There is an error in the build of Caffe, resulting from a warning. One way is to patch this version of Caffe, however the underlying reason is Werror. As explained in [this article](https://embeddedartistry.com/blog/2017/05/22/werror-is-not-your-friend/), normally C/C++ compilers maintain a reasonable level of backwards compatibility, but new version can easily introduce new warnings, so `-Werror` should only ever be used in development so as to avoid introducing a dependency on a particular compiler version. The ideal solution therefore is to turn off `-Werror`, so that we have a better chance of building with future compiler versions if need be. This is done by patching the CMakeLists.txt file to pass different options when building Caffe. Ideally we would pass `-DCMAKE_CXX_FLAGS="-Wno-error"`, however this flag would then be inserted before `-Werror`, so the best that can be done is disabling warnings altogether with `-w`.
+
+## Python & making the container a good base
+
+This container is just a base to be extended by the rest of the pipeline in Python. First we need to set `-DBUILD_PYTHON=ON` and then for maximum flexibility, rather than just producing a %runscript, we would like to make environment variables available pointing to the correct version of OpenPose `$OPENPOSE` & `$OPENPOSE_BIN` and also adjust the `PYTHONPATH` to point to the correct module.
+
+```
+%environment
+    if nvidia-smi; then
+        if (($(deviceQuery | grep "CUDA Capability" | grep -oP "(?<= )[0-9]" | head -n 1) >= 5 )); then
+            echo "#### USING GPU with NVCaffe ####"
+            export OPENPOSE=/opt/openpose
+        else
+            echo "#### USING Legacy GPU with Custom Caffe ####"
+            export OPENPOSE=/opt/openpose_legacy_gpu
+        fi
+    else
+        echo "#### USING CPU ####"
+        export OPENPOSE=/opt/openpose_cpu
+    fi
+    export OPENPOSE_BIN=$OPENPOSE/build/examples/openpose/openpose.bin
+    export PYTHONPATH="$OPENPOSE/python:$PYTHONPATH"
+
+
+%runscript
+    exec $OPENPOSE_BIN
+```
 
 ***
 
