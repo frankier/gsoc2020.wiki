@@ -46,7 +46,22 @@ It's worth pausing for a moment to consider why this problem isn't more frequent
 
 ## Changes in OpenPose flag behaviour
 
-There have been some changes in the flags OpenPose needs. [See this issue/comment](https://github.com/CMU-Perceptual-Computing-Lab/openpose/issues/1575#issuecomment-626302807).
+There have been some changes in the CMake flags OpenPose needs to run correctly. [See this issue/comment](https://github.com/CMU-Perceptual-Computing-Lab/openpose/issues/1575#issuecomment-626302807).
+
+## Speeding up the build
+
+Building OpenCV and CMake takes a significant amount of time. Ideally we could get the build time under 2 hours and could then make use of [Singularity Hub](https://singularity-hub.org/) which has the advantages that:
+1. It allows people without Singularity installed to update the container
+2. It is an extra layer of protection against the "works on my machine" problem => better reproducability
+3. Free computing/hosting resources
+
+It turns out that the new NVCaffe base does have all the OpenCV headers installed, so we can easily just not build OpenCV.
+
+For CMake, we can get the newer version needed by OpenPose by [adding an extra apt repository](https://blog.kitware.com/ubuntu-cmake-repository-now-available/).
+
+## Fixing errors in included version of Caffe
+
+There is an error in the build of Caffe, resulting from a warning. One way is to patch this version of Caffe, however the underlying reason is Werror. As explained in [this article](https://embeddedartistry.com/blog/2017/05/22/werror-is-not-your-friend/), normally C/C++ compilers maintain a reasonable level of backwards compatibility, but new version can easily introduce new warnings, so Werror should only ever be used in development so as to avoid introducing a dependency on a particular compiler version. The ideal solution therefore is to turn off Werror, so that we have a better chance of building with future compiler versions if need be. This is done by patching the CMakeLists.txt file to pass different options when building Caffe: `-DCMAKE_CXX_FLAGS="-Wno-error"`.
 
 ***
 
