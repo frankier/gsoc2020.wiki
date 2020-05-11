@@ -65,7 +65,7 @@ There is an error in the build of Caffe, resulting from a warning. One way is to
 
 ## Python & making the container a good base
 
-This container is just a base to be extended by the rest of the pipeline in Python. First we need to set `-DBUILD_PYTHON=ON` and then for maximum flexibility, rather than just producing a %runscript, we would like to make environment variables available pointing to the correct version of OpenPose `$OPENPOSE` & `$OPENPOSE_BIN` and also adjust the `PYTHONPATH` to point to the correct module.
+This container is just a base to be extended by the rest of the pipeline in Python. First we need to set `-DBUILD_PYTHON=ON` and then for maximum flexibility, rather than just producing a `%runscript`, we would like to make environment variables available pointing to the correct version of OpenPose `$OPENPOSE` & `$OPENPOSE_BIN` and also adjust the `PYTHONPATH` to point to the correct module.
 
 ```
 %environment
