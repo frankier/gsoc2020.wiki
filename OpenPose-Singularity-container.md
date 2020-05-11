@@ -2,15 +2,15 @@
 
 Before anything else, we need a working Singularity container.
 
-[Peter Uhrig has documented his progress towards a container containing NVCaffe_GPU, Caffe_GPU and Caffe_CPU](http://peter-uhrig.de/openpose-with-nvcaffe-in-a-singularity-container-with-support-for-multiple-architectures/). This seemed like a good starting point to base my work on and so the starting 
+[Peter Uhrig has documented his progress towards a container containing NVCaffe_GPU, Caffe_GPU and Caffe_CPU](http://peter-uhrig.de/openpose-with-nvcaffe-in-a-singularity-container-with-support-for-multiple-architectures/). This seemed like a good starting point to base my work on and so the starting point was copypasted from that post.
 
-First I changed the base image to use a newer version (according to the release notes -- the final) based on Python 3 which I will be using later.
+First I changed the base image to use a newer version  (the last according to the release notes) based on Python 3 which I will be using later.
 
     From: nvcr.io/nvidia/caffe:20.03-py3
 
-The rest of this post doesn't necessarily address problems in the order that they were encountered but is ordered in descending order of importance, with some unordered notes at the end.
+The rest of this post details specific problems fixed in Singularity definition file.
 
-## Building against CUDA toolkit inside Singularity definition file
+## Building against CUDA toolkit based on Singularity definition file
 
 The biggest problem to address is the dependency of the build on CUDA from the host system. First thing to understand is what's the relationship between the Nvidia drivers and CUDA toolkit and Docker (reminder: we're working from a Docker base image) and Singularity. There's some good background info in these articles:
 
@@ -52,7 +52,7 @@ There have been some changes in the CMake flags OpenPose needs to run correctly.
 
 Building OpenCV and CMake takes a significant amount of time. Ideally we could get the build time under 2 hours and could then make use of [Singularity Hub](https://singularity-hub.org/) which has the advantages that:
 1. It allows people without Singularity installed to update the container
-2. It is an extra layer of protection against the "works on my machine" problem => better reproducability
+2. It is an extra layer of protection against the "works on my machine" problem which gives us better reproducibility
 3. Free computing/hosting resources
 
 It turns out that the new NVCaffe base does have all the OpenCV headers installed, so we can easily just not build OpenCV.
@@ -61,11 +61,11 @@ For CMake, we can get the newer version needed by OpenPose by [adding an extra a
 
 ## Fixing errors in included version of Caffe
 
-There is an error in the build of Caffe, resulting from a warning. One way is to patch this version of Caffe, however the underlying reason is Werror. As explained in [this article](https://embeddedartistry.com/blog/2017/05/22/werror-is-not-your-friend/), normally C/C++ compilers maintain a reasonable level of backwards compatibility, but new version can easily introduce new warnings, so `-Werror` should only ever be used in development so as to avoid introducing a dependency on a particular compiler version. The ideal solution therefore is to turn off `-Werror`, so that we have a better chance of building with future compiler versions if need be. This is done by patching the CMakeLists.txt file to pass different options when building Caffe. Ideally we would pass `-DCMAKE_CXX_FLAGS="-Wno-error"`, however this flag would then be inserted before `-Werror`, so the best that can be done is disabling warnings altogether with `-w`.
+There is an error in the build of Caffe, resulting from a warning. One way is to patch this version of Caffe, however the underlying reason is the `-Werror` flag. As explained in [this article](https://embeddedartistry.com/blog/2017/05/22/werror-is-not-your-friend/), normally C/C++ compilers maintain a reasonable level of backwards compatibility, but new version can easily introduce new warnings, so `-Werror` should only ever be used in development so as to avoid introducing a dependency on a particular compiler version. The ideal solution therefore is to turn off `-Werror`, so that we have a better chance of building with future compiler versions if need be. This is done by patching the CMakeLists.txt file to pass different options when building Caffe. Ideally we would pass `-DCMAKE_CXX_FLAGS="-Wno-error"`, however this flag would then be inserted before `-Werror`, so the best that can be done is disabling warnings altogether with `-w`.
 
 ## Python & making the container a good base
 
-This container is just a base to be extended by the rest of the pipeline in Python. First we need to set `-DBUILD_PYTHON=ON` and then for maximum flexibility, rather than just producing a `%runscript`, we would like to make environment variables available pointing to the correct version of OpenPose `$OPENPOSE` & `$OPENPOSE_BIN` and also adjust the `PYTHONPATH` to point to the correct module.
+This container is just a base to be extended by the rest of the pipeline in Python. First we need to set `-DBUILD_PYTHON=ON` and then for maximum flexibility, rather than just producing a `%runscript`, we would like to make environment variables available pointing to the correct version of OpenPose `$OPENPOSE` & `$OPENPOSE_BIN` and also adjust the `PYTHONPATH` to point to the correct module like so:
 
 ```
 %environment
