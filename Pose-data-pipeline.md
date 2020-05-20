@@ -82,3 +82,5 @@ More:
 * https://paperswithcode.com/task/pose-tracking
 
 * https://paperswithcode.com/sota/pose-tracking-on-posetrack2017
+
+* https://github.com/MVIG-SJTU/AlphaPose/issues/508
