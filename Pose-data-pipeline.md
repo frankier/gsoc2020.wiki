@@ -1,0 +1,1 @@
+After creating a [OpenPose Singularity container](https://github.com/frankier/gsoc2020/wiki/OpenPose-Singularity-container), the next thing to do is write some scripts and data formats to dump the skeletons --- but not so fast!
