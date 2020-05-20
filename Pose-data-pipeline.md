@@ -74,3 +74,5 @@ https://github.com/YuliangXiu/PoseFlow
 https://github.com/Guanghan/lighttrack/ - Looks v. nice that it actually has pluggable components for: Keyframe Detector, Keyframe ReID Module and Pose Estimator - Might it be possible to integrate with OpenPose to avoid retraining?
 
 https://github.com/lxy5513/cvToolkit/tree/master/pose_track/openpose_track - This is undocumented, experimental level code, but the idea is quite interesting - use OpenPose + track using pose embeddings embeddings like in skeletonmm -- it's quite like lighttrack but using only the ReID Module -- might be worth considering on simplicity grounds
+
+More: https://paperswithcode.com/task/multi-person-pose-estimation
