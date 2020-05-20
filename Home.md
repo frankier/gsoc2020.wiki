@@ -1,2 +1,6 @@
+* [Original proposal](https://www.overleaf.com/read/trybxrkqwzmt)
+
 Before the coding period:
 * [OpenPose Singularity container](https://github.com/frankier/gsoc2020/wiki/OpenPose-Singularity-container)
+* [Pose data pipeline](https://github.com/frankier/gsoc2020/wiki/Pose-data-pipeline)
+* [Vitrivr pilot instance](https://github.com/frankier/gsoc2020/wiki/Vitrivr-pilot-instance)
