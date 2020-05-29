@@ -84,3 +84,16 @@ More:
 * https://paperswithcode.com/sota/pose-tracking-on-posetrack2017
 
 * https://github.com/MVIG-SJTU/AlphaPose/issues/508
+
+### Summary of options
+
+* Options based on OpenPose
+  * Black box options
+    * Nearest neighbour style approaches
+    * Skeleton embedding approaches
+  * Open box options
+    * Fix/productionise flow-based tracking
+    * Fix/productionise temporal affinity fields
+* Outside of OpenPose
+  * AlphaPose
+  * LightTrack
