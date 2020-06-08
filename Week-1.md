@@ -23,6 +23,10 @@ The PoseTrack skeletons are full body skeletons. In the NewsScape data set, most
 
 Although this is a fairly simple scheme (and could probably be improved already) one nice thing is that it can work with arbitrary partial skeletons.
 
+## Shot segmentation and tracking
+
+Generally we just want to track people within a single shot. Otherwise I started out by seeing if I could perform shot segmentation using only skeleton information. This sort of works, but it's fairly clear that it can be done better using video data. Luckily I found [PySceneDetect](https://github.com/Breakthrough/PySceneDetect). It can be running to get a list of scene boundaries and the frames where they occur. Tracking can then be performed only within these shots.
+
 ## Next steps
 
 Next I will focus on preprocessing the various pose dataset starting from the hand dataset. I believe this work will converge with the hdf5 format in `skeldump`. As a background task I will continue to work towards getting the skeleton dumping running on the first month of 2016 NewsScape (should be mainly writing some more Snakemake and slurm scripts_.
