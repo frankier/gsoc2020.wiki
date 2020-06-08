@@ -7,4 +7,4 @@ Before the coding period:
 * [Vitrivr pilot instance](https://github.com/frankier/gsoc2020/wiki/Vitrivr-pilot-instance)
 
 Month 1:
-* [Week 1](https://github.com/frankier/gsoc2020/wiki/week1)
+* [Week 1](https://github.com/frankier/gsoc2020/wiki/Week-1)
