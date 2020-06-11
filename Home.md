@@ -8,3 +8,4 @@ Before the coding period:
 
 Month 1:
 * [Week 1](https://github.com/frankier/gsoc2020/wiki/Week-1)
+* [Week 2](https://github.com/frankier/gsoc2020/wiki/Week-2)
