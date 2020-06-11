@@ -26,7 +26,11 @@ This has also been applied to posture/gesture before. For example:
 
 View-Independent Action Recognition from Temporal Self-Similarities Imran N. Junejo, Emilie Dexter, Ivan Laptev, and Patrick Pérez,Member, IEEE 2011
 
-Where it was used for correlating the same action between multiple camera views.
+Where it was used for correlating the same action between multiple camera views. And an early paper covering the general framework:
+
+10 January 2003
+Media segmentation using self-similarity decomposition
+Jonathan T. Foote, Matthew L. Cooper	
 
 The idea here is to just look at the position of the wrists, and take distances between the vector (left x, left y, right x, right y)
 
