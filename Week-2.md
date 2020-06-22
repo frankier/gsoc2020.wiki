@@ -10,7 +10,7 @@ These dumps are JSON dumps for each frame, obtained directly from OpenPose compr
 
 The dump of the whole of 2017 is a bit more tricky. It is a tar file, containing many other tar.bz2 files. Each mp4 file's data is sharded across 10 tar.bz2 files based on the last frame number. Within each tar.bz2, frames are mostly in order, but within the tar things are quite out of order. The sharding means it's possible to decompress in parallel.
 
-Unfortunately, some of the tar.bz2 files are corrupt... **TODO: Finish this section**
+Unfortunately, some of the tar.bz2 files are corrupt. I didn't finish this whole task this week.
 
 ## Quicker stick visualisation
 
@@ -36,6 +36,6 @@ The idea here is to just look at the position of the wrists, and take distances 
 
 I got far enough with this to validate the idea. It seems like with a bit of tuning this should be able to get acceptable candidate segments.
 
-## Hand pose dataset preparation
+## Hand/body pose dataset preparation
 
-TODO
+I started on preparing the hand/body pose dataset. One thing needed is to align the different hand datasets. I tried to do this manually by annotating the different hand poses in the dataset with a modified Bressem notation, but this was slow and it was difficult to decide whether two poses were really the same class. It was an unfortunate dead end. Instead I will start by treating all classes as different and use a visualisation of a dimensionality reduced version together with the actual images to decide which pairs may be too difficult/not sufficiently distinct to use as negative examples.
