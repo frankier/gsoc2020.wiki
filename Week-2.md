@@ -39,3 +39,7 @@ I got far enough with this to validate the idea. It seems like with a bit of tun
 ## Hand/body pose dataset preparation
 
 I started on preparing the hand/body pose dataset. One thing needed is to align the different hand datasets. I tried to do this manually by annotating the different hand poses in the dataset with a modified Bressem notation, but this was slow and it was difficult to decide whether two poses were really the same class. It was an unfortunate dead end. Instead I will start by treating all classes as different and use a visualisation of a dimensionality reduced version together with the actual images to decide which pairs may be too difficult/not sufficiently distinct to use as negative examples.
+
+## Singularity Hub
+
+I ran out of builds on Singularity Hub by pulling in SLURM, which causes a download from every node. This meant I had to build locally until enough time passed. It's a bit annoying, and it might be nicer to use another services without usage limits/faster building. I made some notes here: https://github.com/frankier/gsoc2020/wiki/Should-you-avoid-using-Singularity-and-Singularity-Hub-to-build-your-Singularity-images%3F but I don't have time to investigate fully so will stick with Singularity Hub for the time being.
