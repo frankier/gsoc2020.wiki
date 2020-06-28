@@ -2,7 +2,7 @@ This week I was finishing some things, and starting others, so there's not much 
 
 ## OpenPose JavaCPP preset
 
-The beginning of this week was actually spent finishing off this task. [The PR was significant reworked and merged by the maintainer! Huzzah!](https://github.com/bytedeco/javacpp-presets)
+The beginning of this week was actually spent finishing off this task. [The PR was reworked and merged by the maintainer! Huzzah!](https://github.com/bytedeco/javacpp-presets)
 
 ## Tracking
 
