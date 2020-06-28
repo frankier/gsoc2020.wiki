@@ -52,12 +52,15 @@ For specifying a posture or gesture, it's as important to specify what we're *no
    * Literal: equivalent of old school keyword search or in a modern context of "quoting" your query -- something more along the lines of the angle embedding
    * Semantic: equivalent of modern semantic/smart search -- result of metric learning on data
  * Included parts: head/trunk/arm/hand/leg/foot
-   * The wrists (so either the hands or arms) must be included to prevent combinatorial blowup
-   * trunk => head to prevent combinatorial blowup
-   * All skeletons must be connected
+   * Constraints to prevent combinatorial blowup/constrain to useful queries:
+     * The wrists (so either the hands or arms) must be included
+     * Trunk => head
+     * All skeletons must be connected
    * Skeletons are either symmetrical or one-sided
-   * For one-sided skeletons may also chose to limit query to left/right size only
- * For gesture: clipping recording at either side
+     * For one-sided skeletons may also chose to limit query to left/right size only
+ * For gesture:
+   * Clipping recording at either side
+   * Ability to choose one or more of: short/medium/long gestures which correspond to different parameters for segmentation algorithm
 
 ### Automatically determining which classes are relevant
 
