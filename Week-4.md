@@ -8,7 +8,7 @@ The beginning of this week was actually spent finishing off this task. [The PR w
 
 I revisited the black box skeleton-based tracking to generalise it so that it encompasses SORT/DeepSORT/Lighttrack style tracking.
 
-Note that these techniques are not SOTA. For black box tracking [this is](https://arxiv.org/abs/1912.02323). If we're allowed to use optical flow then [this is a simple, close SOTA approach](https://arxiv.org/abs/1804.06208).
+Note that these techniques are not SOTA. For black box tracking [this is](https://arxiv.org/abs/1912.02323). If we're allowed to use optical flow then [this is a simple, close to SOTA approach](https://arxiv.org/abs/1804.06208).
 
 Given it's not SOTA, I fear I may have slightly overworked this, but I have a least got to the stage of trying a couple of configurations and picking one that looks "not too bad" on real data so that I can run it on the data and move on to the next stage.
 
