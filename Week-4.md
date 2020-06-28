@@ -22,7 +22,7 @@ This is still WIP. I think it's worth it since it can be used to debug everythin
 
 Each image in MPII has multiple labels. It turns out this make metric learning a bit tricky! Here is a good entry point to the literature. It's good because it is SOTA/recent but it also reviews the most important bits of earlier work reasonably thoroughly.
 
-(Multi-Label Metric Transfer Learning Jointly Considering Instance Space and Label Space Distribution Divergence)[https://ieeexplore.ieee.org/document/8598703/]
+[Multi-Label Metric Transfer Learning Jointly Considering Instance Space and Label Space Distribution Divergence](https://ieeexplore.ieee.org/document/8598703/)
 
 The other things I could do is abandon an explicit metric learning objective altogether, and just use the last layer of a classifier. This probably wouldn't work as well, but at least it's simple!
 
