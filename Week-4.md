@@ -28,8 +28,8 @@ The other things I could do is abandon an explicit metric learning objective alt
 
 For multi-label classification the following might be useful:
 
-http://scikit.ml/index.html
-https://pytorch.org/docs/master/generated/torch.nn.BCEWithLogitsLoss.html
+* http://scikit.ml/index.html
+* https://pytorch.org/docs/master/generated/torch.nn.BCEWithLogitsLoss.html
 
 I will probably do the latter, on the basis that that way the rest of the pipeline is in-place in case there's time to improve it.
 
