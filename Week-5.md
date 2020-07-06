@@ -8,7 +8,7 @@ I managed to get the embedding projector to work early this week, however, it tu
 
 I clearly had got a bit confused when I said MPII had multilabels. This is not in fact the case. In pursuing this incorrect path, I did find an interesting paper which I would like to share: https://arxiv.org/abs/1805.00932
 
-This paper just uses softmax and sets each of k classes to have probability 1/k. It seems like it would combine nicely with normalise softmax if I ever run into multlabels + metric learning again!
+This paper just uses softmax and sets each of k classes to have probability 1/k. It seems like it would combine nicely with normalised softmax as a very simple approach if I ever run into multlabels + metric learning again!
 
 ## Training code considerations
 
