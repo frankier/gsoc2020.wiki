@@ -17,4 +17,4 @@ Month 2:
 * [Weeks 6 & 7](https://github.com/frankier/gsoc2020/wiki/Weeks-6-&-7)
 
 Soapbox:
-* [Should you avoid using Singularity and Singularity Hub to build your Singularity images?](https://github.com/frankier/gsoc2020/wiki/Why-not-Singularity-Hub)
+* [Should you avoid using Singularity and Singularity Hub to build your Singularity images?](https://github.com/frankier/gsoc2020/wiki/Should-you-avoid-using-Singularity-and-Singularity-Hub-to-build-your-Singularity-images%3F)
