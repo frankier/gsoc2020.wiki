@@ -8,7 +8,7 @@ Hopefully I will be able to feed back my experiences into some documentation for
 
 Some time was also spent trying to get the tracking code and embedding training running on the cluster. I haven't yet succeeded at either.
 
-I also noticed that Kyle Pham was doing stuff with OpenPose JSONs on the cluster. I contacted him and added an importer to [SkelShop](https://github.com/frankier/skelshop) in the hope that we can pool resources and use it as a place to put utilities for dealing with skeleton data. For example, he will need to align OpenPose skeletons with existing skeleton data/bounding boxes which is a common task which would also be useful for preprocessing data for gesture recognition.
+I also noticed that Kyle Pham was doing stuff with OpenPose JSONs on the cluster. I contacted him and added an importer to [SkelShop](https://github.com/frankier/skelshop) in the hope that we can pool resources and use it as a place to put utilities for dealing with skeleton data. For example, he will need to align OpenPose skeletons with existing skeleton data/bounding boxes which is a common task which would also be useful for preprocessing data for gesture recognition. I'm hopeful that I may be able to get some buy-in across Red Hen for a common format/tooling.
 
 At the end of this week I decided to change direction a bit. Basically progress had become quite slow with quite a lot of time spent in long debugging cycles. It seems the full aims of the original proposal are no longer reasonable given my current knowledge of the obstacles and the time left. Therefore I now aim to (in order of priority):
 
