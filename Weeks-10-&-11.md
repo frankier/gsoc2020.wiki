@@ -1,4 +1,6 @@
-== Cineast indexing ==
+**WIP**
+
+## Cineast indexing
 
 Indexing the 23 videos in the DeGeneres collection on 23 nodes took 34548 seconds ~= 1 hour 50 mins.
 
