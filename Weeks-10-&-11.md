@@ -1,5 +1,9 @@
 **WIP**
 
+## Subtitles/OCR
+
+TODO
+
 ## Cineast indexing
 
 Indexing the 23 videos in the DeGeneres collection on 23 nodes took 34548 seconds ~= 1 hour 50 mins.
@@ -25,3 +29,13 @@ There were a few other problems here to correct for later runs:
  * There is early stopping here but it might be too aggressive. One reason is that since the metric learning objectives are sort of "surrogates" for the validation metrics being used, they are more likely to have noise during the training process than loss. The other, is that there is still an upward trend in these statistics when the training is stopped. Therefore it should be decreasing for a few epochs before stopping.
    * I will also check the mmskeleton repo at this point and see whether they have used lightweight regularization like a little bit of drop out or batchnorm and if so add this at this point.  
  * Validation loss should be collected along with the other validation stats for completeness.
+
+### Second run
+
+The tensorboard for the second development run is here: https://tensorboard.dev/experiment/oba3E0GiQx61m3YX884E5A/
+
+Based on this I will opt for MSL since it seems more robust to embedding size, i.e. there isn't much to distinguish the best runs of NSM and MSL, but for worse embedding sizes MSL seems to do better than NSM.
+
+I will just use the best checkpoint of msl-yesaug-64 as-is for the hand pose embedding.
+
+64 seems like the best embedding size, but some of the fully body poses have quite a few keypoints, so I will include 64 and 128 for all variations of the body poses, leaving 2 * 5 = 10 experiments. Each of these runs took about 12 hours, and I seem to have reliably got access to 4 GPUs on the cluster, so training on body poses should take around 36 hours.
