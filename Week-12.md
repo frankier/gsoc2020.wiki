@@ -42,4 +42,4 @@ Cutting it kind of close here! However, all that is needed now is:
  * Rework literal embeddings and hand embeddings so that left/right embeddings are put into in a separate tables
  * Finish off skeleton selection in user interface
  * Rework user interface so that user can query for mirrored versions too or not, and add some text to make this clear to the user what's going on (left/right mirror/no-mirror webcam/mirror -- it can all get a bit confusing unless presented nicely)
- * Remove code names from BODY_25 from user interface so it looks nicer
+ * Remove code names like BODY_25 from user interface and replace with nicer descriptions
