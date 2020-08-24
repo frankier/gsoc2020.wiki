@@ -1,8 +1,6 @@
-**WIP**
-
 ## Subtitles/OCR
 
-TODO
+I spent some time to import the subtitle and OCR available in NewsScape. Similar to the pose importing code, this uses existing segments and tries to associate the data with it after the matter. Each subtitle is associated with every segment which is overlaps.
 
 ## Cineast indexing
 
