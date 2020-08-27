@@ -1,0 +1,3 @@
+## Pre-embedding hands
+
+Pre-embedding the both hands for every pose of every frame of the 23 video Ellen DeGeneres collection took 2 hours on 4 V100 GPUs. Embedding the a whole year with the same resources would take about 3 weeks. The GPU utilization wasn't always at 100% so it's possible I/O was a bottleneck so there could be room for improvement which would certainly be nice if more pose types were to be embedded.
