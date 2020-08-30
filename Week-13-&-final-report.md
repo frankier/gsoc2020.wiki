@@ -23,6 +23,9 @@ What's been done:
  * Literal posture search
  * Import of Red Hen text and video data into a Vitrivr pilot 
  * Setting up the pilot instance for the Ellen DeGeneres dataset
+   * Unfortunately you have to tunnel through SSH to Gallo to access it at the moment.
+
+For more detail see the README.md in this repository: https://github.com/frankier/gsoc2020
 
 What's not been done:
 
@@ -62,7 +65,9 @@ https://github.com/bytedeco/javacpp-presets/pull/898 Merged
 
 Make dumping skeleton data from Python efficient:
 
-https://github.com/CMU-Perceptual-Computing-Lab/openpose/pull/1593 NOT merged (pretty much ignored -- it looks like CMU might have moved on from OpenPose -- not that surprising since it's quite old now)
+https://github.com/CMU-Perceptual-Computing-Lab/openpose/pull/1593 NOT merged
+
+(Pretty much ignored -- it looks like CMU perceptual computing lab might have moved on from OpenPose -- not that surprising since it's quite old now.)
 
 **Cineast:**
 
