@@ -1,4 +1,4 @@
-*WIP*
+**WIP**
 
 # Week 13
 
@@ -52,21 +52,21 @@ I would be interested in (co-)mentoring any future GSOC project in these directi
 
 I consider my GSOC "feature-complete" -- however I would like to get these merged and so please do feed back if some extra work is needed to do so.
 
-JavaCPP:
+**JavaCPP:**
 
 Make OpenPose usable from Java:
 https://github.com/bytedeco/javacpp-presets/pull/898 Merged
 
-OpenPose:
+**OpenPose:**
 
 Make dumping skeleton data from Python efficient:
-https://github.com/CMU-Perceptual-Computing-Lab/openpose/pull/1593 NOT merged
+https://github.com/CMU-Perceptual-Computing-Lab/openpose/pull/1593 NOT merged (pretty much ignored -- it looks like CMU might have moved on from OpenPose -- not that surprising since it's quite old now)
 
-Cineast:
+**Cineast:**
 
 A few small PRs already been merged.
 https://github.com/vitrivr/cineast/pull/140 NOT merged
 
-Vitrivr:
+**Vitrivr:**
 
-https://github.com/vitrivr/vitrivr-ng/pull/42
+https://github.com/vitrivr/vitrivr-ng/pull/42 NOT merged
