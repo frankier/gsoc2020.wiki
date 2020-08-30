@@ -55,16 +55,19 @@ I consider my GSOC "feature-complete" -- however I would like to get these merge
 **JavaCPP:**
 
 Make OpenPose usable from Java:
+
 https://github.com/bytedeco/javacpp-presets/pull/898 Merged
 
 **OpenPose:**
 
 Make dumping skeleton data from Python efficient:
+
 https://github.com/CMU-Perceptual-Computing-Lab/openpose/pull/1593 NOT merged (pretty much ignored -- it looks like CMU might have moved on from OpenPose -- not that surprising since it's quite old now)
 
 **Cineast:**
 
 A few small PRs already been merged.
+
 https://github.com/vitrivr/cineast/pull/140 NOT merged
 
 **Vitrivr:**
