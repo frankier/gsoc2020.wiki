@@ -1,14 +1,14 @@
-WIP notes
+Update: Now that Docker has added usage limits, this is much less clear cut.
 
 ## The players
 
-[Singularity] is a container runtime. Up to version 2, it was run as an academic project. With version 3, it is run as a commercial product which also targets enterprise customers.
+Singularity is a container runtime. Up to version 2, it was run as an academic project. With version 3, it is run as a commercial product which also targets enterprise customers.
 
 [Singularity Hub](https://singularity-hub.org/) is a building service. The builders are run on Google Compute Engine. It is an academic project with some association with Singularity itself.
 
-[Docker] is the brand name container runtime. They have a lot of venture capital and recognition.
+Docker is the brand name container runtime. They have a lot of venture capital and recognition.
 
-[Docker Hub] is run by Docker (the company). It has a lot of containers available.
+Docker Hub is run by Docker (the company). It has a lot of containers available.
 
 ## Problems with Singularity
 
