@@ -1,3 +1,5 @@
+*WIP*
+
 # Week 13
 
 ## Pre-embedding hands
@@ -8,7 +10,63 @@ The importer works similarly to the pose and subtitle importers. I ran into an i
 
 ## Orientations
 
-I also worked on mirroring of poses as part of the query search
+I also finished the mirroring of poses as part of the query search. By default searches are orientation-sensitive, but they can be made orientation-insensitive.
 
 # Final report
 
+What's been done:
+
+ * Tools for dealing with skeleton data in skelshop
+ * Basic tracking
+ * Overall plan and some validation of skeleton-based gesture search
+ * Semantic hand posture search
+ * Literal posture search
+ * Import of Red Hen text and video data into a Vitrivr pilot 
+ * Setting up the pilot instance for the Ellen DeGeneres dataset
+
+What's not been done:
+
+ * Running the tracking code on any of Red Hen's skeleton holdings
+ * Implementation of gesture search
+ * Implementation of semantic posture search beyond hands
+   * The MPII dataset is probably not a very good one to use for this purpose. However, I believe my poor model performance was due to bugs in my preprocessing code: 
+ * Setting up a pilot instance for the whole 2017 dataset
+
+Known issues:
+
+See https://github.com/frankier/skelshop/issues . Others may emerge in Vitrivr/Cineast.
+
+What might a future project look like:
+
+ * Making Vitrivr/Cineast from a multi-feature search engine into a truly multi modal search engine: https://github.com/vitrivr/cineast/issues/123
+ * Semantic postures search beyond just hands
+ * Gestures:
+   * Either skeleton based, but this requires a pipeline; in my experience it's quite brittle in terms of integrating it into Cineast
+   * Or video based, but the disadvantage here is that we might give up some control over our queries since we can't simply start subsetting keypoints to specify only part of a pose/gesture
+   * One possible direction at the research level would be to try and combine these e.g. using a model with multiple outputs
+ * Using richer gesture datasets with more information that just classes to improve metric learning
+
+I would be interested in (co-)mentoring any future GSOC project in these directions as well as open-ended discussion about them.
+
+# Big pull request tracker:
+
+I consider my GSOC "feature-complete" -- however I would like to get these merged and so please do feed back if some extra work is needed to do so.
+
+JavaCPP:
+
+Make OpenPose usable from Java:
+https://github.com/bytedeco/javacpp-presets/pull/898 Merged
+
+OpenPose:
+
+Make dumping skeleton data from Python efficient:
+https://github.com/CMU-Perceptual-Computing-Lab/openpose/pull/1593 NOT merged
+
+Cineast:
+
+A few small PRs already been merged.
+https://github.com/vitrivr/cineast/pull/140 NOT merged
+
+Vitrivr:
+
+https://github.com/vitrivr/vitrivr-ng/pull/42
