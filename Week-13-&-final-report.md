@@ -1,5 +1,3 @@
-**WIP**
-
 # Week 13
 
 ## Pre-embedding hands
